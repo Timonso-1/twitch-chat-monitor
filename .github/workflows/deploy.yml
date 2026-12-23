@@ -26,11 +26,10 @@ jobs:
           chmod +x ./gradlew
           ./gradlew build
 
-      - name: JAR finden und umbenennen
+      - name: JAR prüfen und kopieren
         run: |
-          JAR=$(find build/libs -name "*.jar" ! -name "*-plain.jar" | head -n1)
-          echo "Gefundene JAR: $JAR"
-          cp "$JAR" TwitchChatMonitor.jar
+          cp build/libs/TwitchChatMonitor.jar TwitchChatMonitor.jar
+          unzip -p TwitchChatMonitor.jar META-INF/MANIFEST.MF | grep '^Main-Class:'
 
       - name: Upload per SFTP
         run: |
