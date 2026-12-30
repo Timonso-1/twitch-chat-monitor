@@ -24,7 +24,7 @@ dependencies {
     implementation("org.postgresql:postgresql:42.7.15")
 
     // Config (.env + config.json)
-    implementation("io.github.cdimascio:dotenv-kotlin:6.5.1")
+    implementation("io.github.cdimascio:dotenv-kotlin:6.6.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
 
     // Logging
