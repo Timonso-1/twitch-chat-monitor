@@ -4,6 +4,7 @@ import de.timonso.twitchchatmonitor.database.Events
 import org.jetbrains.exposed.v1.jdbc.batchInsert
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import java.time.Instant
+import java.time.ZoneOffset
 
 data class StreamEventRecord(
     val channelUuid: String,
@@ -41,7 +42,7 @@ class EventTracker(
                 this[Events.giftCount] = r.giftCount
                 this[Events.viewerCount] = r.viewerCount
                 this[Events.message] = r.message
-                this[Events.occurredAt] = r.occurredAt
+                this[Events.occurredAt] = r.occurredAt.atOffset(ZoneOffset.UTC)
             }
         }
     }

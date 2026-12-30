@@ -53,7 +53,7 @@ data class Config(
                 twitchAccessToken = required("TWITCH_ACCESS_TOKEN"),
                 db = DbConfig(
                     host = env["DB_HOST"] ?: "localhost",
-                    port = (env["DB_PORT"] ?: "3306").toInt(),
+                    port = (env["DB_PORT"] ?: "5432").toInt(),
                     database = required("DB_NAME"),
                     user = required("DB_USER"),
                     password = required("DB_PASSWORD"),

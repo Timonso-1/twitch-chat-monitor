@@ -4,6 +4,7 @@ import de.timonso.twitchchatmonitor.database.Messages
 import org.jetbrains.exposed.v1.jdbc.batchInsert
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import java.time.Instant
+import java.time.ZoneOffset
 
 data class ChatMessageRecord(
     val channelUuid: String,
@@ -59,7 +60,7 @@ class MessageTracker(
                 this[Messages.emotes] = r.emotes
                 this[Messages.replyToMessageId] = r.replyToMessageId
                 this[Messages.messageId] = r.messageId
-                this[Messages.receivedAt] = r.receivedAt
+                this[Messages.receivedAt] = r.receivedAt.atOffset(ZoneOffset.UTC)
             }
         }
     }

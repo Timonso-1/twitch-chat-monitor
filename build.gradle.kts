@@ -16,12 +16,12 @@ dependencies {
     // Twitch
     implementation("com.github.twitch4j:twitch4j:1.27.0")
 
-    // Datenbank (MySQL + Connection Pool + Exposed ORM)
+    // Datenbank (PostgreSQL + Connection Pool + Exposed ORM)
     implementation("org.jetbrains.exposed:exposed-core:1.6.2")
     implementation("org.jetbrains.exposed:exposed-jdbc:1.6.2")
     implementation("org.jetbrains.exposed:exposed-java-time:1.6.2")
     implementation("com.zaxxer:HikariCP:7.1.0")
-    implementation("com.mysql:mysql-connector-j:26.10.0")
+    implementation("org.postgresql:postgresql:42.7.15")
 
     // Config (.env + config.json)
     implementation("io.github.cdimascio:dotenv-kotlin:6.5.1")

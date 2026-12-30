@@ -4,6 +4,7 @@ import de.timonso.twitchchatmonitor.database.ModerationActions
 import org.jetbrains.exposed.v1.jdbc.batchInsert
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import java.time.Instant
+import java.time.ZoneOffset
 
 data class ModerationRecord(
     val channelUuid: String,
@@ -37,7 +38,7 @@ class ModerationTracker(
                 this[ModerationActions.reason] = r.reason
                 this[ModerationActions.deletedMessageId] = r.deletedMessageId
                 this[ModerationActions.deletedMessageContent] = r.deletedMessageContent
-                this[ModerationActions.occurredAt] = r.occurredAt
+                this[ModerationActions.occurredAt] = r.occurredAt.atOffset(ZoneOffset.UTC)
             }
         }
     }

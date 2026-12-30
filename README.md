@@ -3,19 +3,22 @@
 
 ![Deploy](https://github.com/Timonso-1/TwitchChatMonitor/actions/workflows/deploy.yml/badge.svg)
 
-Bot, der Twitch-Chats mitliest und Nachrichten, Moderationsaktionen und Events in einer MySQL-Datenbank speichert.
+Bot, der Twitch-Chats mitliest und Nachrichten, Moderationsaktionen und Events in einer PostgreSQL-Datenbank speichert.
 Channels werden über die Datenbank verwaltet (vorbereitet für ein späteres Web-Panel).
 
 ## Setup
 
 1. `.env.example` nach `.env` kopieren und ausfüllen:
    - `TWITCH_ACCESS_TOKEN`: OAuth-Token mit `chat:read` Scope (z.B. über https://twitchtokengenerator.com)
-   - `DB_*`: MySQL-Zugangsdaten
-2. MySQL-Datenbank anlegen (utf8mb4, damit Emojis funktionieren):
+   - `DB_*`: PostgreSQL-Zugangsdaten
+2. PostgreSQL-Datenbank mit eigenem Benutzer anlegen:
    ```sql
-   CREATE DATABASE twitch_chat_monitor CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE ROLE twitch LOGIN PASSWORD '...';
+   CREATE DATABASE twitch OWNER twitch;
    ```
-   Die Tabellen legt der Bot beim Start selbst an.
+   Die Tabellen legt der Bot beim Start selbst an, falls sie fehlen. Wird auch das Panel
+   (`twitch-panel`) genutzt, vorher dort `npm run migrate` ausführen: Das legt dieselben Tabellen
+   samt der Indizes an, die das Panel braucht.
 3. In `config.json` unter `seedChannels` die ersten Channels mit Name und Twitch-ID eintragen,
    sie werden beim Start automatisch in die Datenbank übernommen:
    ```json
@@ -37,6 +40,8 @@ Channels werden über die Datenbank verwaltet (vorbereitet für ein späteres We
 | `logs/` | Rotierende Logfiles (`bot.log` alles, `error.log` nur Warnungen, Fehler und Crashes) |
 
 ## Datenbank-Schema
+
+Zeitpunkte liegen als `timestamptz` in der Datenbank und sind damit unabhängig von der Zeitzone des Servers.
 
 **channels**: über UUID intern verwaltet, `active` steuert, ob der Bot den Chat joint.
 Wird regelmäßig abgeglichen, Änderungen greifen also ohne Neustart.
@@ -94,7 +99,7 @@ für Panel-Abfragen, `message_id` unique als Duplikat-Schutz (z.B. bei Reconnect
 4. Startup-Befehl: `java -Xms128M -XX:MaxRAMPercentage=95.0 -jar TwitchChatMonitor.jar`
 5. Der `logs/` Ordner wird beim ersten Start automatisch angelegt
 
-Die MySQL-Datenbank muss vom Pterodactyl-Node aus erreichbar sein.
+Die PostgreSQL-Datenbank muss vom Pterodactyl-Node aus erreichbar sein.
 
 ## Ideen für später
 

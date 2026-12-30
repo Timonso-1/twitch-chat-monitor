@@ -13,11 +13,11 @@ object DatabaseFactory {
 
     fun init(cfg: DbConfig) {
         val dataSource = HikariDataSource(HikariConfig().apply {
-            jdbcUrl = "jdbc:mysql://${cfg.host}:${cfg.port}/${cfg.database}" +
-                    "?useUnicode=true&characterEncoding=UTF-8&connectionTimeZone=Europe/Berlin"
+            jdbcUrl = "jdbc:postgresql://${cfg.host}:${cfg.port}/${cfg.database}" +
+                    "?ApplicationName=twitch-chat-monitor&reWriteBatchedInserts=true"
             username = cfg.user
             password = cfg.password
-            driverClassName = "com.mysql.cj.jdbc.Driver"
+            driverClassName = "org.postgresql.Driver"
             maximumPoolSize = 5
             poolName = "twitch-chat-monitor"
         })
