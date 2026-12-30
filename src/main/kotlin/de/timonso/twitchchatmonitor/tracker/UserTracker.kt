@@ -8,6 +8,7 @@ import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import org.jetbrains.exposed.v1.jdbc.update
 import org.slf4j.LoggerFactory
 import java.time.Instant
+import java.time.ZoneOffset
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
@@ -51,6 +52,7 @@ class UserTracker(private val flushIntervalSeconds: Long) {
         try {
             transaction {
                 snapshot.forEach { (userId, activity) ->
+                    val seenAt = activity.lastSeenAt.atOffset(ZoneOffset.UTC)
                     val existing = Users.selectAll()
                         .where { Users.userId eq userId }
                         .limit(1)
@@ -60,15 +62,15 @@ class UserTracker(private val flushIntervalSeconds: Long) {
                             it[Users.userId] = userId
                             it[userName] = activity.userName
                             it[displayName] = activity.displayName
-                            it[firstSeenAt] = activity.lastSeenAt
-                            it[lastSeenAt] = activity.lastSeenAt
+                            it[firstSeenAt] = seenAt
+                            it[lastSeenAt] = seenAt
                             it[messageCount] = activity.count
                         }
                     } else {
                         Users.update({ Users.userId eq userId }) {
                             it[userName] = activity.userName
                             it[displayName] = activity.displayName ?: existing[Users.displayName]
-                            it[lastSeenAt] = activity.lastSeenAt
+                            it[lastSeenAt] = seenAt
                             it[messageCount] = existing[Users.messageCount] + activity.count
                         }
                     }

@@ -1,15 +1,15 @@
 package de.timonso.twitchchatmonitor.database
 
 import org.jetbrains.exposed.v1.core.Table
-import org.jetbrains.exposed.v1.javatime.timestamp
+import org.jetbrains.exposed.v1.javatime.timestampWithTimeZone
 
 object Channels : Table("channels") {
     val uuid = char("uuid", 36)
     val broadcasterId = varchar("broadcaster_id", 32).uniqueIndex()
     val name = varchar("name", 64)
     val active = bool("active").default(true)
-    val createdAt = timestamp("created_at")
-    val updatedAt = timestamp("updated_at")
+    val createdAt = timestampWithTimeZone("created_at")
+    val updatedAt = timestampWithTimeZone("updated_at")
     val createdByUuid = char("created_by_uuid", 36).nullable()
     val createdByName = varchar("created_by_name", 64).nullable()
 
@@ -31,15 +31,15 @@ object Messages : Table("messages") {
     val isTurbo = bool("is_turbo").default(false)
     val isFirstMessage = bool("is_first_message").default(false)
     val isAction = bool("is_action").default(false)
-    val badges = varchar("badges", 512).nullable()
-    val badgeInfo = varchar("badge_info", 255).nullable()
+    val badges = text("badges").nullable()
+    val badgeInfo = text("badge_info").nullable()
     val color = varchar("color", 16).nullable()
     val bits = integer("bits").default(0)
     val content = text("content")
     val emotes = text("emotes").nullable()
     val replyToMessageId = varchar("reply_to_message_id", 64).nullable()
     val messageId = varchar("message_id", 64).uniqueIndex()
-    val receivedAt = timestamp("received_at")
+    val receivedAt = timestampWithTimeZone("received_at")
 
     override val primaryKey = PrimaryKey(id)
 
@@ -61,7 +61,7 @@ object ModerationActions : Table("moderation_actions") {
     val reason = varchar("reason", 500).nullable()
     val deletedMessageId = varchar("deleted_message_id", 64).nullable()
     val deletedMessageContent = text("deleted_message_content").nullable()
-    val occurredAt = timestamp("occurred_at")
+    val occurredAt = timestampWithTimeZone("occurred_at")
 
     override val primaryKey = PrimaryKey(id)
 
@@ -84,7 +84,7 @@ object Events : Table("events") {
     val giftCount = integer("gift_count").nullable()
     val viewerCount = integer("viewer_count").nullable()
     val message = text("message").nullable()
-    val occurredAt = timestamp("occurred_at")
+    val occurredAt = timestampWithTimeZone("occurred_at")
 
     override val primaryKey = PrimaryKey(id)
 
@@ -98,8 +98,8 @@ object Users : Table("users") {
     val userId = varchar("user_id", 32)
     val userName = varchar("user_name", 64)
     val displayName = varchar("display_name", 64).nullable()
-    val firstSeenAt = timestamp("first_seen_at")
-    val lastSeenAt = timestamp("last_seen_at")
+    val firstSeenAt = timestampWithTimeZone("first_seen_at")
+    val lastSeenAt = timestampWithTimeZone("last_seen_at")
     val messageCount = long("message_count").default(0)
 
     override val primaryKey = PrimaryKey(userId)
